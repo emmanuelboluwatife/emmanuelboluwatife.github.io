@@ -1,298 +1,389 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Emmanuel Boluwatife | Data Analyst</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Emmanuel Boluwatife — Data Analyst portfolio showcasing Power BI, Excel, SQL and business intelligence projects.">
+<title>Emmanuel Boluwatife | Data Analyst</title>
 
-        body {
-        .skills, .projects {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-            gap: 20px;
-        }
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-        .card {
-            background: #17243a;
-            padding: 25px;
-            border-radius: 8px;
-            border: 1px solid #263b57;
-        }
-
-        .card h3 {
-            margin-bottom: 10px;
-        }
-
-        footer {
-            text-align: center;
-            padding: 30px;
-            background: #111c30;
-            color: #cbd5e1;
-        }
-.project-image {
-    width: 100%;
-    height: 190px;
-    object-fit: contain;
-    background: #ffffff;
-    border-radius: 8px;
-    margin-bottom: 15px;
+<style>
+:root {
+  --navy:#11152f;
+  --blue:#4965f5;
+  --purple:#8957e5;
+  --cyan:#23c9c3;
+  --pink:#f278ae;
+  --orange:#ffad70;
+  --light:#f6f7ff;
+  --muted:#69718b;
+  --white:#fff;
 }
 
-        @media (max-width: 650px) {
-            header {
-                flex-direction: column;
-                gap: 15px;
-            }
+* {margin:0;padding:0;box-sizing:border-box;scroll-behavior:smooth}
+body {font-family:'DM Sans',sans-serif;background:var(--light);color:var(--navy);line-height:1.7}
+a {text-decoration:none;color:inherit}
+section {padding:85px 8%}
+h1,h2,h3 {font-family:'Space Grotesk',sans-serif}
+.section-heading {margin-bottom:35px}
+.section-heading .eyebrow {font-size:12px;font-weight:800;letter-spacing:2px;color:var(--purple);text-transform:uppercase}
+.section-heading h2 {font-size:clamp(30px,4vw,43px);margin-top:7px}
+.section-heading p {color:var(--muted);max-width:650px;margin-top:8px}
 
-            nav a {
-                margin: 5px;
-                font-size: 13px;
-            }
+/* Navigation */
+header {
+  position:sticky;top:0;z-index:20;
+  display:flex;justify-content:space-between;align-items:center;
+  padding:16px 8%;background:#ffffffed;backdrop-filter:blur(14px);
+  box-shadow:0 4px 22px #11152f0c;
+}
+.logo {font:800 23px 'Space Grotesk',sans-serif;color:var(--blue)}
+nav {display:flex;gap:20px;flex-wrap:wrap}
+nav a {font-size:13px;font-weight:700;color:#424966}
+nav a:hover {color:var(--purple)}
 
-            .hero h1 {
-                font-size: 34px;
-            }
-        }
-    </style>
+/* Hero */
+.hero {
+  min-height:590px;display:flex;align-items:center;
+  padding:90px 9%;color:white;overflow:hidden;
+  background:
+    radial-gradient(circle at 85% 15%,#a05cf5 0,transparent 28%),
+    radial-gradient(circle at 10% 90%,#1dbdb9 0,transparent 27%),
+    linear-gradient(120deg,#10142f,#273b91);
+}
+.hero-content {max-width:790px}
+.hero-tag {
+  display:inline-block;padding:8px 17px;border-radius:30px;
+  border:1px solid #ffffff65;background:#ffffff19;
+  font-size:12px;font-weight:700;letter-spacing:1px;margin-bottom:25px;
+}
+.hero h1 {font-size:clamp(40px,6.5vw,70px);line-height:1.12;margin-bottom:22px}
+.hero h1 span {
+  background:linear-gradient(90deg,#50e5d8,#d0a1ff,#ffb58a);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.hero p {font-size:17px;color:#e1e7ff;max-width:640px}
+.buttons {display:flex;gap:14px;flex-wrap:wrap;margin-top:30px}
+.btn {display:inline-block;padding:13px 23px;border-radius:11px;font-weight:800;font-size:14px;transition:.25s}
+.btn:hover {transform:translateY(-4px)}
+.btn-main {background:linear-gradient(100deg,var(--cyan),#6686ff);color:white}
+.btn-ghost {border:1px solid #ffffff99;color:white}
+
+/* About */
+.about-grid {display:grid;grid-template-columns:1.1fr .9fr;gap:38px;align-items:center}
+.about-copy p {color:#59617a;margin-bottom:15px}
+.about-panel {
+  padding:36px;border-radius:24px;color:white;
+  background:linear-gradient(140deg,#4361ee,#8957e5);
+  box-shadow:0 20px 45px #4361ee30;
+}
+.about-panel h3 {font-size:25px;margin-bottom:12px}
+.about-panel p {color:#f0edff}
+.stat-grid {display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:24px}
+.stat {padding:14px;background:#ffffff20;border-radius:12px;font-size:12px}
+.stat strong {display:block;font:700 22px 'Space Grotesk',sans-serif}
+
+/* Skills */
+.skills-section {background:var(--navy);color:white}
+.skills-section .section-heading p {color:#c5cbe4}
+.skills-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:17px}
+.skill {
+  padding:23px;border-radius:17px;background:linear-gradient(145deg,#27305e,#1b2348);
+  border:1px solid #ffffff20;transition:.25s;
+}
+.skill:hover {transform:translateY(-6px);border-color:#8c80ff}
+.skill .emoji {font-size:28px;margin-bottom:10px}
+.skill h3 {font-size:17px}
+.skill p {font-size:13px;color:#c4cbe5;margin-top:5px}
+
+/* Projects */
+.projects-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:24px}
+.project {
+  background:white;border-radius:19px;overflow:hidden;
+  border:1px solid #e8eaff;box-shadow:0 8px 28px #10132e0c;
+  transition:.25s;
+}
+.project:hover {transform:translateY(-6px);box-shadow:0 16px 35px #10132e16}
+.project-image {
+  width:100%;height:215px;object-fit:contain;padding:10px;background:#eef0ff;
+}
+.project-content {padding:23px}
+.project-content h3 {font-size:21px}
+.project-content p {font-size:14px;color:var(--muted);margin:10px 0}
+.tools {display:flex;flex-wrap:wrap;gap:8px;margin:15px 0}
+.tools span {background:#efedff;color:#6546c9;padding:5px 10px;border-radius:20px;font-size:11px;font-weight:800}
+.project-link {color:var(--blue);font-weight:800;font-size:14px}
+.coming-soon {
+  height:215px;display:flex;align-items:center;justify-content:center;
+  flex-direction:column;background:linear-gradient(135deg,#e4f9fa,#eee7ff);
+  color:#5944b9;font-weight:800;text-align:center;
+}
+.coming-soon span {font-size:42px}
+.coming-soon small {font-weight:500}
+
+/* Experience */
+.experience-section {background:#eef0ff}
+.timeline {border-left:3px solid var(--purple);padding-left:27px;display:grid;gap:22px}
+.timeline-card {
+  position:relative;background:white;padding:23px;border-radius:15px;
+  box-shadow:0 6px 20px #10132e09;
+}
+.timeline-card:before {
+  content:"";position:absolute;left:-37px;top:27px;width:15px;height:15px;
+  border-radius:50%;background:var(--purple);border:3px solid white;
+}
+.timeline-card h3 {font-size:19px}
+.timeline-card .date {color:var(--blue);font-size:13px;font-weight:800}
+.timeline-card p {font-size:14px;color:var(--muted);margin-top:7px}
+
+/* Education */
+.education-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.education-card {
+  background:white;padding:24px;border-radius:16px;
+  border-top:5px solid var(--cyan);box-shadow:0 7px 22px #10132f0a;
+}
+.education-card:nth-child(2) {border-color:var(--pink)}
+.education-card:nth-child(3) {border-color:var(--orange)}
+.education-card:nth-child(4) {border-color:var(--purple)}
+.education-card p {font-size:14px;color:var(--muted);margin-top:7px}
+
+/* Contact */
+.contact-section {
+  text-align:center;color:white;
+  background:linear-gradient(120deg,#172554,#5939b9);
+}
+.contact-section .eyebrow {color:#65e6dc}
+.contact-section h2 {font-size:clamp(30px,4vw,43px);margin-top:8px}
+.contact-section p {color:#e1e5ff;max-width:610px;margin:12px auto 26px}
+.contact-links {display:flex;justify-content:center;gap:13px;flex-wrap:wrap}
+.contact-links a {
+  padding:12px 19px;border:1px solid #ffffff65;border-radius:10px;
+  background:#ffffff18;font-weight:700;font-size:14px;
+}
+.contact-links a:hover {background:#ffffff35}
+
+footer {background:#10142f;color:#c7cce2;text-align:center;padding:24px;font-size:13px}
+
+@media(max-width:760px) {
+  header {padding:15px 5%;flex-direction:column;gap:12px}
+  nav {justify-content:center;gap:12px}
+  nav a {font-size:11px}
+  .hero {padding:75px 7%;min-height:520px}
+  section {padding:65px 7%}
+  .about-grid {grid-template-columns:1fr}
+  .about-panel {padding:26px}
+}
+</style>
 </head>
+
 <body>
 
-
-<img
-    src="https://raw.githubusercontent.com/emmanuelboluwatife/Data-Analytics-Portfolio/main/Power-BI-Projects/FinSight-Financial-Analytics/FinSight-Dashboard.png"
-    alt="FinSight Financial Analytics Power BI Dashboard"
-    class="project-image">
-
-   <div class="card">
-    <h3>FinSight Financial Analytics</h3>
-    <header>
-    <h2>Emmanuel B.</h2>
+<header>
+  <a class="logo" href="#home">Emmanuel B.</a>
   <nav>
     <a href="#about">About</a>
-    <a href="#experience">Experience</a>
-    <a href="#education">Education</a>
     <a href="#skills">Skills</a>
     <a href="#projects">Projects</a>
+    <a href="#experience">Experience</a>
+    <a href="#education">Education</a>
     <a href="#contact">Contact</a>
-</nav>
-
+  </nav>
 </header>
 
-<div class="hero">
-    <h1>Hello, I'm <span>Emmanuel Boluwatife</span></h1>
-    <h2>Data Analyst</h2>
+<main>
+<section class="hero" id="home">
+  <div class="hero-content">
+    <div class="hero-tag">✦ DATA ANALYTICS · BUSINESS INTELLIGENCE</div>
+    <h1>Hello, I'm<br><span>Emmanuel Boluwatife</span></h1>
     <p>
-        I transform raw data into meaningful insights
-        that help businesses make smarter decisions.
-        I work with Power BI, Excel, Google Sheets and SQL.
+      Turning Data Into Meaningful Business Decisions.
+      I explore business problems, analyse information and
+      transform data into clear, useful insights.
     </p>
-    <a href="#projects" class="btn">Explore My Projects</a>
-</div>
+    <div class="buttons">
+      <a class="btn btn-main" href="#projects">Explore My Projects ↗</a>
+      <a class="btn btn-ghost" href="#contact">Let's Connect</a>
+    </div>
+  </div>
+</section>
 
 <section id="about">
+  <div class="section-heading">
+    <span class="eyebrow">GET TO KNOW ME</span>
     <h2>About Me</h2>
-
-    <p>
-        Hello! I'm Emmanuel Boluwatife, a passionate
-        Data Analyst interested in transforming raw
-        data into meaningful business insights.
-    </p>
-
-    <p>
-        I have a background in Library and Information
-        Science and have developed practical skills in
-        data analysis, business intelligence and
-        visualization.
-    </p>
-
-    <p>
-        Through my learning journey and practical
-        projects, I have worked with Power BI,
-        Microsoft Excel, Google Sheets, SQL and Python.
-    </p>
-
-    <p>
-        I enjoy solving business problems, identifying
-        trends and presenting insights that support
-        informed decision-making.
-    </p>
-
-    <p>
-        My goal is to grow as a Data Analyst and
-        contribute to organizations through
-        data-driven solutions.
-    </p>
-</section>
-
-    </p>
-</section>
-
-<section id="education">
-    <h2>Education & Certifications</h2>
-
-    <div class="skills">
-
-        <div class="card">
-            <h3>Higher National Diploma (HND)</h3>
-            <p>Library and Information Science</p>
-            <p>Federal Polytechnic Offa</p>
-            <p>2020 – 2022</p>
-        </div>
-
-        <div class="card">
-            <h3>National Diploma (ND)</h3>
-            <p>Library and Information Science</p>
-            <p>Federal Polytechnic Offa</p>
-            <p>2015 – 2017</p>
-        </div>
-
-        <div class="card">
-            <h3>Data Analytics Training</h3>
-            <p>DSA Incubator</p>
-            <p>Practical data analytics and visualization.</p>
-        </div>
-
-        <div class="card">
-            <h3>Virtual Assistant Training</h3>
-            <p>Digitalwitch</p>
-        </div>
-
-        <div class="card">
-            <h3>Virtual Assistant & Project Management</h3>
-            <p>Express Tech Academy</p>
-        </div>
-
-        <div class="card">
-            <h3>Social Media Management</h3>
-            <p>GoDigital Academy</p>
-        </div>
-
+    <p>A little about my background, interests and professional direction.</p>
+  </div>
+  <div class="about-grid">
+    <div class="about-copy">
+      <p>
+        Hello! I'm Emmanuel Boluwatife, a Data Analyst passionate
+        about transforming raw data into meaningful business insights.
+      </p>
+      <p>
+        I have an academic background in Library and Information Science
+        and have developed skills in data analysis, business intelligence
+        and data visualization.
+      </p>
+      <p>
+        My learning journey includes practical work with Power BI,
+        Microsoft Excel, Google Sheets, SQL and Python. I enjoy
+        exploring datasets, identifying patterns and communicating
+        findings that support informed decisions.
+      </p>
+      <p>
+        My goal is to contribute to organisations by using data
+        to understand challenges and support business growth.
+      </p>
     </div>
-</section>
-
-<section id="education">
-    <h2>Education & Certifications</h2>
-
-    <div class="skills">
-
-        <div class="card">
-            <h3>Higher National Diploma (HND)</h3>
-            <p>Library and Information Science</p>
-            <p>Federal Polytechnic Offa</p>
-            <p>2020 – 2022</p>
-        </div>
-
-        <div class="card">
-            <h3>National Diploma (ND)</h3>
-            <p>Library and Information Science</p>
-            <p>Federal Polytechnic Offa</p>
-            <p>2015 – 2017</p>
-        </div>
-
-        <div class="card">
-            <h3>Data Analytics Training</h3>
-            <p>DSA Incubator</p>
-            <p>Practical data analytics and visualization.</p>
-        </div>
-
-        <div class="card">
-            <h3>Virtual Assistant Training</h3>
-            <p>Digitalwitch</p>
-        </div>
-
-        <div class="card">
-            <h3>Virtual Assistant & Project Management</h3>
-            <p>Express Tech Academy</p>
-        </div>
-
-        <div class="card">
-            <h3>Social Media Management</h3>
-            <p>GoDigital Academy</p>
-        </div>
-
+    <div class="about-panel">
+      <h3>Curious Mind. Analytical Thinking.</h3>
+      <p>Committed to continuous learning, problem-solving and turning information into actionable insights.</p>
+      <div class="stat-grid">
+        <div class="stat"><strong>Power BI</strong>Data visualization</div>
+        <div class="stat"><strong>Excel</strong>Data analysis</div>
+        <div class="stat"><strong>SQL</strong>Basic querying</div>
+        <div class="stat"><strong>Python</strong>Growing skills</div>
+      </div>
     </div>
+  </div>
 </section>
 
-<section id="skills">
+<section class="skills-section" id="skills">
+  <div class="section-heading">
+    <span class="eyebrow">WHAT I WORK WITH</span>
     <h2>Technical Skills</h2>
-    <div class="skills">
-        <div class="card"><h3>Power BI</h3><p>Dashboards and visualization</p></div>
-        <div class="card"><h3>Microsoft Excel</h3><p>Data cleaning and analysis</p></div>
-        <div class="card"><h3>SQL</h3><p>Data querying</p></div>
-        <div class="card"><h3>Google Sheets</h3><p>Data management</p></div>
-        <div class="card"><h3>Python</h3><p>Data analysis</p></div>
-    </div>
+    <p>Tools and technologies I use in my data analytics journey.</p>
+  </div>
+  <div class="skills-grid">
+    <div class="skill"><div class="emoji">📊</div><h3>Power BI</h3><p>Dashboard development and visualization</p></div>
+    <div class="skill"><div class="emoji">📗</div><h3>Microsoft Excel</h3><p>Data cleaning and analysis</p></div>
+    <div class="skill"><div class="emoji">🗄️</div><h3>SQL</h3><p>Basic querying and data retrieval</p></div>
+    <div class="skill"><div class="emoji">📈</div><h3>Google Sheets</h3><p>Data organisation and reporting</p></div>
+    <div class="skill"><div class="emoji">🐍</div><h3>Python</h3><p>Developing data analysis skills</p></div>
+  </div>
 </section>
 
 <section id="projects">
+  <div class="section-heading">
+    <span class="eyebrow">MY WORK</span>
     <h2>Featured Projects</h2>
-    <div class="projects">
-        <div class="card">
-            <h3>FinSight Financial Analytics</h3>
-            <p>Financial performance analysis and business intelligence dashboard.</p>
+    <p>Practical projects demonstrating analytical thinking and business insights.</p>
+  </div>
+
+  <div class="projects-grid">
+    <article class="project">
+      <img class="project-image"
+        src="https://raw.githubusercontent.com/emmanuelboluwatife/Data-Analytics-Portfolio/main/Power-BI-Projects/FinSight-Financial-Analytics/FinSight-Dashboard.png"
+        alt="FinSight Financial Analytics dashboard">
+      <div class="project-content">
+        <h3>FinSight Financial Analytics</h3>
+        <p>
+          A financial analytics case study examining revenue,
+          cost of sales, expenses, profitability and business performance.
+        </p>
+        <div class="tools">
+          <span>Power BI</span><span>Financial Analysis</span><span>Dashboard</span>
         </div>
-        <div class="card">
-            <h3>Sales Performance Analysis</h3>
-            <p>Exploring sales trends and business performance.</p>
-        </div>
-        <div class="card">
-            <h3>Customer Analysis</h3>
-            <p>Understanding customer behaviour through data.</p>
-        </div>
-    </div>
+        <a class="project-link"
+          href="https://github.com/emmanuelboluwatife/Data-Analytics-Portfolio/tree/main/Power-BI-Projects/FinSight-Financial-Analytics"
+          target="_blank" rel="noopener">Explore Project ↗</a>
+      </div>
+    </article>
+
+    <article class="project">
+      <div class="coming-soon"><span>📊</span>Sales Analytics<small>Project coming soon</small></div>
+      <div class="project-content">
+        <h3>Sales Performance Analysis</h3>
+        <p>A planned project exploring sales trends, revenue performance and business growth.</p>
+        <div class="tools"><span>Excel</span><span>Power BI</span></div>
+      </div>
+    </article>
+
+    <article class="project">
+      <div class="coming-soon"><span>👥</span>Customer Analytics<small>Project coming soon</small></div>
+      <div class="project-content">
+        <h3>Customer Analysis</h3>
+        <p>A planned project exploring customer behaviour and purchasing patterns.</p>
+        <div class="tools"><span>SQL</span><span>Power BI</span></div>
+      </div>
+    </article>
+  </div>
 </section>
 
-
-<section id="contact">
-    <h2>Let's Work Together</h2>
-
-    <p>
-        I'm open to Data Analyst opportunities,
-        collaborations and professional connections.
-    </p>
-
-    <div class="skills">
-        <div class="card">
-            <h3>Email Me</h3>
-            <p>Let's discuss opportunities.</p>
-            <a class="btn"
-               href="mailto:mrshowvirtualsolutions@gmail.com">
-               Send Email
-            </a>
-        </div>
-
-        <div class="card">
-            
-<div class="card">
-    <h3>LinkedIn</h3>
-    <p>Connect with me professionally.</p>
-    <a class="btn"
-       href="https://www.linkedin.com/in/soyombo-emmanuel-753bb739b/"
-       target="_blank">
-       Visit LinkedIn
-    </a>
-</div>
-
-            <h3>GitHub</h3>
-            <p>Explore my projects and code.</p>
-            <a class="btn"
-               href="https://github.com/emmanuelboluwatife"
-               target="_blank">
-               Visit GitHub
-            </a>
-        </div>
-    </div>
+<section class="experience-section" id="experience">
+  <div class="section-heading">
+    <span class="eyebrow">MY JOURNEY</span>
+    <h2>Professional Experience</h2>
+    <p>Experience gained across administration, customer support and AI quality review.</p>
+  </div>
+  <div class="timeline">
+    <article class="timeline-card">
+      <h3>Executive Assistant</h3>
+      <div class="date">Honeywave Sounds and Events · 2025–2026</div>
+      <p>Administrative support, scheduling, task coordination, documentation and project follow-ups.</p>
+    </article>
+    <article class="timeline-card">
+      <h3>Customer Support</h3>
+      <div class="date">Plug99</div>
+      <p>Customer communication and service support.</p>
+    </article>
+    <article class="timeline-card">
+      <h3>AI Quality Reviewer</h3>
+      <p>Experience reviewing and evaluating AI-related content.</p>
+    </article>
+  </div>
 </section>
 
+<section id="education">
+  <div class="section-heading">
+    <span class="eyebrow">MY QUALIFICATIONS</span>
+    <h2>Education & Certifications</h2>
+  </div>
+  <div class="education-grid">
+    <article class="education-card">
+      <h3>Higher National Diploma</h3>
+      <p>Library and Information Science</p>
+      <p>Federal Polytechnic Offa · 2020–2022</p>
+    </article>
+    <article class="education-card">
+      <h3>National Diploma</h3>
+      <p>Library and Information Science</p>
+      <p>Federal Polytechnic Offa · 2015–2017</p>
+    </article>
+    <article class="education-card">
+      <h3>Data Analytics</h3>
+      <p>DSA Incubator</p>
+      <p>Practical learning and project development.</p>
+    </article>
+    <article class="education-card">
+      <h3>Professional Training</h3>
+      <p>Digitalwitch, Express Tech Academy and GoDigital Academy.</p>
+      <p>Virtual Assistance, Project Management and Social Media Management.</p>
+    </article>
+  </div>
+</section>
+
+<section class="contact-section" id="contact">
+  <span class="eyebrow">LET'S CONNECT</span>
+  <h2>Let's Work Together</h2>
+  <p>
+    Open to Data Analyst opportunities, collaborations and professional
+    connections. Let's turn data into impact.
+  </p>
+  <div class="contact-links">
+    <a href="mailto:mrshowvirtualsolutions@gmail.com">✉ Email Me</a>
+    <a href="https://github.com/emmanuelboluwatife" target="_blank" rel="noopener">GitHub ↗</a>
+    <a href="https://www.linkedin.com/in/soyombo-emmanuel-753bb739b/" target="_blank" rel="noopener">LinkedIn ↗</a>
+  </div>
+</section>
+</main>
 
 <footer>
-    <p>© 2026 Emmanuel Boluwatife | Data Analytics Portfolio</p>
+  <p>© 2026 Emmanuel Boluwatife · Data Analyst Portfolio</p>
+  <p>Turning Data Into Meaningful Business Decisions.</p>
 </footer>
 
 </body>
